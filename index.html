@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangram Chougule · Full Stack Developer</title>
+<script>
+try {
+  document.documentElement.dataset.theme = localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+} catch {}
+</script>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; --bg:#f3f3ef; --card:#fff; --ink:#202220; --sub:#5d625c; --line:#dedfd9; --pill:#f6f7f3; --btn:#232622; --btntext:#fff }
+:root[data-theme=dark] { color-scheme:dark; --bg:#161815; --card:#232621; --ink:#f1f4ec; --sub:#b6beb1; --line:#43483f; --pill:#30342d; --btn:#e4f5b8; --btntext:#20251b }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial,Helvetica,sans-serif }
+main { min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:36px 18px }
+article { width:min(100%,540px); background:var(--card); border:1px solid var(--line); border-radius:23px; overflow:hidden; box-shadow:0 18px 50px #161b1310 }
+.banner { position:relative; height:174px; overflow:hidden; background-color:#20241f; background-image:linear-gradient(#adbba111 1px,transparent 1px),linear-gradient(90deg,#adbba111 1px,transparent 1px); background-size:24px 24px }
+.stack { position:absolute; width:190px; height:140px; top:10px; right:16% }
+.layer { position:absolute; width:123px; height:123px; left:30px; top:24px; border:1.6px solid #d0e893; border-radius:12px; transform:rotate(-30deg) skew(28deg) scaleY(.65); background:#252c20 }
+.layer:nth-child(2) { top:10px }
+.layer:nth-child(3) { top:-4px }
+.layer:last-child { top:-18px; background:repeating-linear-gradient(90deg,transparent 0 14px,#46503635 14px 15px),repeating-linear-gradient(0deg,#c4e58c 0 14px,#9bb86f 14px 15px) }
+button { cursor:pointer; font:inherit }
+.theme { position:absolute; top:16px; right:16px; border:1px solid #56604e; color:#eff6e7; background:#30362d; width:38px; height:38px; border-radius:50%; display:grid; place-items:center }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.sun,[data-theme=dark] .moon { display:none }
+[data-theme=dark] .sun { display:block }
+.content { padding:0 clamp(22px,6vw,38px) 34px }
+.avatar { position:relative; display:grid; place-items:center; width:83px; height:83px; margin-top:-40px; border:5px solid var(--card); border-radius:24px; background:#ceeda0; color:#29351d; font-size:30px; font-weight:700; letter-spacing:-2px }
+h1 { margin:18px 0 7px; font-size:clamp(30px,6vw,41px); letter-spacing:-.055em; line-height:1.1 }
+.role { margin:0; color:var(--sub); font-size:18px }
+section,footer { border-top:1px solid var(--line); margin-top:27px; padding-top:24px }
+h2 { margin:0 0 13px; font:600 11px/1.4 monospace; letter-spacing:.12em; color:var(--sub); text-transform:uppercase }
+.skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:12px; list-style:none; margin:0; padding:0; --edge:#c6cbc0; --shadow:#20291a24 }
+[data-theme=dark] .skills { --edge:#141811; --shadow:#0007 }
+.skills li {
+  display:grid; justify-items:center; gap:10px; padding:16px 4px 13px;
+  background:linear-gradient(155deg,var(--card),var(--pill)); border:1px solid var(--line);
+  border-radius:12px; font-size:14px; font-weight:600;
+  box-shadow:inset 0 1px #ffffff22,0 3px var(--edge),0 5px 8px var(--shadow);
+}
+.skills svg { width:40px; height:40px; filter:drop-shadow(0 2px 1px var(--shadow)) }
+.react { color:#076c84 }
+.node { color:#357133 }
+.ts { color:#245ea1 }
+[data-theme=dark] .react { color:#76dff4 }
+[data-theme=dark] .node { color:#a3de83 }
+[data-theme=dark] .ts { color:#94bfff }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .skills li { transition:transform .18s ease,box-shadow .18s ease }
+  .skills li:hover { transform:translateY(-4px); box-shadow:inset 0 1px #ffffff22,0 4px var(--edge),0 10px 15px var(--shadow) }
+}
+footer { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap }
+footer h2 { margin-bottom:5px }
+address { font-size:14px; font-style:normal; overflow-wrap:anywhere }
+.copy { display:flex; gap:8px; align-items:center; justify-content:center; min-width:120px; padding:12px 15px; background:var(--btn); color:var(--btntext); border:0; border-radius:9px; font-size:14px; font-weight:600 }
+button:hover { filter:brightness(1.13) }
+button:focus-visible { outline:3px solid #799e48; outline-offset:3px }
+@media(max-width:420px){ .banner{height:150px} .copy{width:100%} }
+</style>
+</head>
+<body>
+<main><article aria-labelledby="name">
+<div class="banner">
+<div class="stack" aria-hidden="true"><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i></div>
+<button class="theme" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false">
+<svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.5A9 9 0 1 0 20.5 14Z"/></svg>
+<svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+</button></div>
+<div class="content">
+<div class="avatar" aria-hidden="true">SC</div>
+<h1 id="name">Sangram Chougule</h1>
+<p class="role">Full Stack Developer</p>
+<section><h2>Technical skills</h2>
+<ul class="skills">
+  <li><svg class="react" aria-hidden="true" viewBox="-20 -20 40 40"><ellipse rx="18" ry="7"/><ellipse rx="18" ry="7" transform="rotate(60)"/><ellipse rx="18" ry="7" transform="rotate(120)"/><circle r="3.2" fill="currentColor" stroke="none"/></svg>React.js</li>
+  <li><svg class="node" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 2 36 11v18l-16 9-16-9V11Z" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" fill="currentColor" stroke="none">JS</text></svg>Node.js</li>
+  <li><svg class="ts" aria-hidden="true" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="5" fill="currentColor" stroke="none"/><text x="34" y="31" text-anchor="end" font-size="20" fill="var(--card)" stroke="none">TS</text></svg>TypeScript</li>
+</ul></section>
+<footer><div><h2>Email</h2><address>chougulesangram3@gmail.com</address></div>
+<button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span aria-live="polite">Copy email</span></button>
+</footer></div></article></main>
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('.theme');
+toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+toggle.onclick = () => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  toggle.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+};
+
+const copy = document.querySelector('.copy');
+const label = copy.querySelector('span');
+let resetTimer;
+copy.onclick = async () => {
+  const email = document.querySelector('address').textContent;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(email);
+    copied = true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = email;
+    field.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand('copy'); }
+    catch {} finally { field.remove(); copy.focus(); }
+  }
+  clearTimeout(resetTimer);
+  label.textContent = copied ? 'Copied' : 'Copy failed';
+  resetTimer = setTimeout(() => { label.textContent = 'Copy email'; }, 2000);
+};
+</script>
+</body>
+</html>
